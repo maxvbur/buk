@@ -1,4 +1,4 @@
-module lombada
+module buk
 
 go 1.26.0
 

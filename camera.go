@@ -64,7 +64,7 @@ func (c *camera) aim(i int) {
 
 // homeIPs lista os endereços deste PC na rede local, o mais provável primeiro.
 func homeIPs() []string {
-	if v := os.Getenv("LOMBADA_IP"); v != "" { // só pra teste
+	if v := os.Getenv("BUK_IP"); v != "" { // só pra teste
 		return strings.Split(v, ",")
 	}
 	main := ""
@@ -249,7 +249,7 @@ func (a *App) openCamera(b *Book) {
 		if err != nil {
 			return err
 		}
-		err = errors.New("o lombada não respondeu")
+		err = errors.New("o buk não respondeu")
 		a.ask(func() {
 			for _, b := range a.books {
 				if camID(b.Path) == id {

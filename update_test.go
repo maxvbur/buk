@@ -30,14 +30,14 @@ func TestAtualiza(t *testing.T) {
 		case strings.HasSuffix(r.URL.Path, "/latest"):
 			fmt.Fprint(w, `{"tag_name":"v99.0"}`)
 		case strings.HasSuffix(r.URL.Path, "SHA256SUMS"):
-			fmt.Fprintf(w, "%s  lombada-%s-%s\n", sum, runtime.GOOS, runtime.GOARCH)
+			fmt.Fprintf(w, "%s  buk-%s-%s\n", sum, runtime.GOOS, runtime.GOARCH)
 		default:
 			fmt.Fprint(w, "novo")
 		}
 	}))
 	defer s.Close()
-	t.Setenv("LOMBADA_GH", s.URL)
-	t.Setenv("LOMBADA_GHA", s.URL)
+	t.Setenv("BUK_GH", s.URL)
+	t.Setenv("BUK_GHA", s.URL)
 	if err := cmdUpdate(); err != nil {
 		t.Fatal(err)
 	}

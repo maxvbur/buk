@@ -264,7 +264,7 @@ func corrected(query string) string {
 			} `json:"searchinfo"`
 		} `json:"query"`
 	}
-	u := envOr("LOMBADA_WK", "https://pt.wikipedia.org") + "/w/api.php?format=json&action=query&list=search&srlimit=1&srinfo=suggestion&srprop=&srsearch=" + url.QueryEscape(query)
+	u := envOr("BUK_WK", "https://pt.wikipedia.org") + "/w/api.php?format=json&action=query&list=search&srlimit=1&srinfo=suggestion&srprop=&srsearch=" + url.QueryEscape(query)
 	if getJSON(u, &r) != nil {
 		return ""
 	}

@@ -1,4 +1,4 @@
-# lombada
+# buk
 
 Sua estante no terminal. Cada livro é um `.md` dentro da vault do Obsidian, então o backup da vault já leva tudo.
 
@@ -8,25 +8,25 @@ Sua estante no terminal. Cada livro é um `.md` dentro da vault do Obsidian, ent
 **Windows** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/maxvbur/lombada/main/install.ps1 | iex
+irm https://raw.githubusercontent.com/maxvbur/buk/main/install.ps1 | iex
 ```
 
 **Linux**:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/maxvbur/lombada/main/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/maxvbur/buk/main/install.sh | sh
 ```
 
-Abre um terminal novo e digita `lombada`. Pra atualizar: `lombada atualiza`.
+Abre um terminal novo e digita `buk`. Pra atualizar: `buk atualiza`.
 
 Se baixou o arquivo na mão:
 <!--/gh-->
 Abre o terminal na pasta onde baixou e roda uma vez:
 
-- **Windows** (PowerShell): `.\lombada.exe instala`
-- **Linux**: `chmod +x lombada && ./lombada instala`
+- **Windows** (PowerShell): `.\buk.exe instala`
+- **Linux**: `chmod +x buk && ./buk instala`
 
-Depois é só abrir um terminal novo e digitar `lombada`. Pra atualizar, roda o `instala` da versão nova. No Windows ele fica em `%LOCALAPPDATA%\Programs\lombada` e entra no PATH do seu usuário; no Linux vai pra `~/.local/bin`.
+Depois é só abrir um terminal novo e digitar `buk`. Pra atualizar, roda o `instala` da versão nova. No Windows ele fica em `%LOCALAPPDATA%\Programs\buk` e entra no PATH do seu usuário; no Linux vai pra `~/.local/bin`.
 
 Capa em alta precisa do Windows Terminal 1.22 ou mais novo; nos outros ela aparece em blocos.
 
@@ -34,13 +34,13 @@ Capa em alta precisa do Windows Terminal 1.22 ou mais novo; nos outros ela apare
 
 | comando | o que faz |
 |---|---|
-| `lombada` | abre a estante |
-| `lombada demo` | passeio com livros de mentirinha, não toca na vault |
-| `lombada add "duna"` | abre já procurando |
-| `lombada p 78` | marca a página do livro atual (`+15` e `40%` também) |
-| `lombada status` | uma linha, boa pro prompt |
-| `lombada testa 978...` | mostra o que cada base respondeu |
-| `lombada json` | tudo em JSON |
+| `buk` | abre a estante |
+| `buk demo` | passeio com livros de mentirinha, não toca na vault |
+| `buk add "duna"` | abre já procurando |
+| `buk p 78` | marca a página do livro atual (`+15` e `40%` também) |
+| `buk status` | uma linha, boa pro prompt |
+| `buk testa 978...` | mostra o que cada base respondeu |
+| `buk json` | tudo em JSON |
 
 Dentro do app, `ctrl+p` abre os comandos e pula pra qualquer livro. `T` troca o tema vendo na hora. `?` mostra as teclas.
 
@@ -84,7 +84,7 @@ tags: [livro]
 
 A lombada é desenhada com as cores da capa. Pra usar a **de verdade**, fotografa, recorta só a lombada e joga em `Livros/lombadas` com o nome do livro ou o ISBN (`dom casmurro.jpg`). A grossura sai da foto. O formato sai da capa: livro quadrado fica quadrado e mais baixo na estante. `l` num livro abre a câmera do celular já nele, ou aceita o caminho da foto. Não gostou? `l` de novo e "tirar a foto": volta a lombada desenhada (`u` desfaz).
 
-**Com o celular:** aperta `C` (ou `lombada fotos`), aponta a câmera pro QR e vai fotografando. A página acha a lombada, você ajusta os cantos, e a foto cai direto na vault. Com **fotografar a prateleira**, uma foto só serve pra vários: cerca a fileira com os quatro cantos, ele separa as lombadas, e você toca em cada uma e diz qual livro é. Tudo fica na sua rede: o servidor só existe com a tela aberta e o link muda toda vez. O celular precisa estar no mesmo Wi-Fi, e na primeira vez o Windows pergunta do firewall (libera em redes privadas).
+**Com o celular:** aperta `C` (ou `buk fotos`), aponta a câmera pro QR e vai fotografando. A página acha a lombada, você ajusta os cantos, e a foto cai direto na vault. Com **fotografar a prateleira**, uma foto só serve pra vários: cerca a fileira com os quatro cantos, ele separa as lombadas, e você toca em cada uma e diz qual livro é. Tudo fica na sua rede: o servidor só existe com a tela aberta e o link muda toda vez. O celular precisa estar no mesmo Wi-Fi, e na primeira vez o Windows pergunta do firewall (libera em redes privadas).
 
 ## Busca
 
@@ -92,7 +92,7 @@ Pode misturar título e autor em qualquer ordem e errar a digitação: `orwel re
 
 ## Vir do Goodreads ou do Libib
 
-**Libib:** no site, *Settings → Collections → Export Collection Data (csv)*, uma coleção por vez. **Goodreads:** no computador, *My Books → Import and export → Export Library*. Com o CSV em Downloads, roda `lombada importa` (ou `i` no app). Vêm status, nota, data de fim, páginas, ISBN, resenha e suas prateleiras como gênero. Livro que já existe não é tocado, então dá pra repetir quando escanear mais. O CSV não traz capa nem a página em que você parou.
+**Libib:** no site, *Settings → Collections → Export Collection Data (csv)*, uma coleção por vez. **Goodreads:** no computador, *My Books → Import and export → Export Library*. Com o CSV em Downloads, roda `buk importa` (ou `i` no app). Vêm status, nota, data de fim, páginas, ISBN, resenha e suas prateleiras como gênero. Livro que já existe não é tocado, então dá pra repetir quando escanear mais. O CSV não traz capa nem a página em que você parou.
 
 ## Livro que não aparece na busca
 
@@ -106,7 +106,7 @@ Livro com ISBN pega a capa da Amazon primeiro; se ela não tiver, vai nas outras
 
 Pela busca, o que você digita vai pro Open Library e Apple Books. Se o resultado vier fraco, a Wikipédia ajuda a corrigir a digitação e a livraria Bertrand é a última tentativa. ISBN vai ainda pra base do país: BrasilAPI (Brasil), Biblioteca Nacional de Portugal ou da Alemanha. A capa automática manda ISBN, título e autor; pra Amazon vai só o ISBN, e só a imagem é baixada. Se você colar um link, ele abre aquela página. Mais nada sai do seu PC.
 
-O Google Books costuma recusar quem não tem chave. Se quiser ligar ele, cria uma chave grátis da "Books API" no Google Cloud e põe `"google_key": "..."` no `config.json` (o caminho aparece no `lombada ajuda`).
+O Google Books costuma recusar quem não tem chave. Se quiser ligar ele, cria uma chave grátis da "Books API" no Google Cloud e põe `"google_key": "..."` no `config.json` (o caminho aparece no `buk ajuda`).
 
 ## Compilar
 

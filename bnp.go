@@ -14,7 +14,7 @@ import (
 
 // Dados abertos da Biblioteca Nacional de Portugal (PORBASE): todo livro publicado lá, por ISBN.
 func searchBNP(isbn string) (Book, error) {
-	req, err := http.NewRequest("GET", envOr("LOMBADA_BN", "https://urn.porbase.org")+"/isbn/dc/xml?id="+isbn, nil)
+	req, err := http.NewRequest("GET", envOr("BUK_BN", "https://urn.porbase.org")+"/isbn/dc/xml?id="+isbn, nil)
 	if err != nil {
 		return Book{}, err
 	}
@@ -115,7 +115,7 @@ func parseDC(doc string) (Book, error) {
 
 // diag mostra o que cada fonte respondeu, pra saber quem tá mentindo.
 func diag(q string) {
-	fmt.Println("lombada", version)
+	fmt.Println("buk", version)
 	show := func(name string, f func() ([]Book, error)) {
 		t := time.Now()
 		l, err := f()

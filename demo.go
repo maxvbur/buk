@@ -8,7 +8,7 @@ import (
 )
 
 func makeDemo() (string, error) {
-	dir, err := os.MkdirTemp("", "lombada-demo-")
+	dir, err := os.MkdirTemp("", "buk-demo-")
 	if err != nil {
 		return "", err
 	}

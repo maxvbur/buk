@@ -135,7 +135,7 @@ func (a *App) footer(pairs ...string) {
 func (a *App) drawTabs() {
 	s, th := a.s, a.th
 	x := 3
-	x += s.Text(x, 1, 20, "lombada", Style{th.Accent, Keep, Bold}) + 4
+	x += s.Text(x, 1, 20, "buk", Style{th.Accent, Keep, Bold}) + 4
 	for i, t := range []string{"hoje", "estante", "números"} {
 		st := Style{th.Soft, Keep, 0}
 		if i == a.view {

@@ -1,4 +1,4 @@
-// lombada: estante de livros no terminal, com as notas morando na vault do Obsidian.
+// buk: estante de livros no terminal, com as notas morando na vault do Obsidian.
 package main
 
 import (
@@ -12,19 +12,19 @@ import (
 	"golang.org/x/term"
 )
 
-const usage = `lombada: sua estante no terminal, guardada na vault do Obsidian
+const usage = `buk: sua estante no terminal, guardada na vault do Obsidian
 
-  lombada                    abre a estante
-  lombada add "dom casmurro" abre já procurando
-  lombada p 78               marca a página do que você tá lendo (+15 e 40%% também)
-  lombada status             uma linha, boa pra pôr no prompt
-  lombada instala            guarda o programa num canto fixo, aí é só digitar lombada 
-  lombada atualiza           baixa a última versão do GitHub
-  lombada fotos              vira scanner: fotografa as lombadas com o celular
-  lombada importa [arq.csv]  traz a estante do Goodreads ou Libib (sem arquivo, procura em Downloads)
-  lombada testa 978...       mostra o que cada base de livros respondeu
-  lombada json               tudo em JSON, pra outros projetos
-  lombada demo               passeio com livros de mentirinha, não toca na vault
+  buk                    abre a estante
+  buk add "dom casmurro" abre já procurando
+  buk p 78               marca a página do que você tá lendo (+15 e 40%% também)
+  buk status             uma linha, boa pra pôr no prompt
+  buk instala            guarda o programa num canto fixo, aí é só digitar buk 
+  buk atualiza           baixa a última versão do GitHub
+  buk fotos              vira scanner: fotografa as lombadas com o celular
+  buk importa [arq.csv]  traz a estante do Goodreads ou Libib (sem arquivo, procura em Downloads)
+  buk testa 978...       mostra o que cada base de livros respondeu
+  buk json               tudo em JSON, pra outros projetos
+  buk demo               passeio com livros de mentirinha, não toca na vault
 
   config: %s
 `
@@ -34,6 +34,14 @@ func main() {
 	cmd := ""
 	if len(args) > 0 {
 		cmd = strings.TrimLeft(args[0], "-")
+	}
+	if os.Getenv("BUK_CONFIG") == "" {
+		if d := confDir(); filepath.Base(d) == "buk" {
+			moveIn(filepath.Join(filepath.Dir(d), "lombada"), d)
+		}
+		if d := cacheDir(); filepath.Base(d) == "buk" {
+			moveIn(filepath.Join(filepath.Dir(d), "lombada"), d)
+		}
 	}
 	cfg := loadConfig()
 	var err error
@@ -51,7 +59,7 @@ func main() {
 	case "testa", "diag":
 		diag(strings.Join(args[1:], " "))
 	case "version", "v":
-		fmt.Println("lombada", version)
+		fmt.Println("buk", version)
 	case "help", "h", "ajuda":
 		fmt.Printf(usage, filepath.Join(confDir(), "config.json"))
 	default:
@@ -60,14 +68,29 @@ func main() {
 		os.Exit(2)
 	}
 	if err != nil {
-		fmt.Fprintln(os.Stderr, "lombada:", err)
+		fmt.Fprintln(os.Stderr, "buk:", err)
 		os.Exit(1)
+	}
+}
+
+// moveIn traz ajustes e cache de quando o app se chamava lombada.
+func moveIn(old, now string) {
+	if _, err := os.Stat(now); err == nil {
+		return
+	}
+	if _, err := os.Stat(old); err != nil || os.Rename(old, now) == nil {
+		return
+	}
+	if d, err := os.ReadFile(filepath.Join(old, "config.json")); err == nil { // pasta em uso: leva só o que importa
+		if os.MkdirAll(now, 0o755) == nil {
+			writeAtomic(filepath.Join(now, "config.json"), d)
+		}
 	}
 }
 
 func quick(cfg Config, cmd string, args []string) error {
 	if cfg.Vault == "" {
-		return fmt.Errorf("abre o lombada uma vez sem argumento pra escolher a vault")
+		return fmt.Errorf("abre o buk uma vez sem argumento pra escolher a vault")
 	}
 	a := newApp(cfg)
 	a.vault = NewVault(cfg.Vault, cfg.Pasta)
@@ -103,7 +126,7 @@ func quick(cfg Config, cmd string, args []string) error {
 			return fmt.Errorf("você não tá lendo nada agora")
 		}
 		if len(args) == 0 {
-			return fmt.Errorf("faltou a página: lombada p 78")
+			return fmt.Errorf("faltou a página: buk p 78")
 		}
 		p, ok := parsePage(args[0], b)
 		if !ok {
@@ -114,7 +137,7 @@ func quick(cfg Config, cmd string, args []string) error {
 			return err
 		}
 		if done {
-			fmt.Printf("ACABOU %s! abre o lombada e dá uma nota\n", b.Title)
+			fmt.Printf("ACABOU %s! abre o buk e dá uma nota\n", b.Title)
 			return nil
 		}
 		books, _, _ = a.vault.Scan(false)
@@ -158,7 +181,7 @@ func tui(cfg Config, cmd, arg string) error {
 	if err != nil {
 		return err
 	}
-	os.Stdout.WriteString("\x1b[?1049h\x1b[?25l\x1b[?2004h\x1b[?1000h\x1b[?1006h\x1b]0;lombada\x07" +
+	os.Stdout.WriteString("\x1b[?1049h\x1b[?25l\x1b[?2004h\x1b[?1000h\x1b[?1006h\x1b]0;buk\x07" +
 		"\x1b_Gi=31,s=1,v=1,a=q,t=d,f=24;AAAA\x1b\\\x1b[16t\x1b[c")
 	leave := func() {
 		if a.s.proto == "kitty" {

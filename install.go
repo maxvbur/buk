@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bytes"
 	"fmt"
 	"os"
 	"path/filepath"
@@ -9,6 +10,7 @@ import (
 // cmdInstall copia este programa pra um lugar fixo e deixa o terminal achar ele de qualquer pasta.
 // Rodar de novo com uma versão nova atualiza.
 func cmdInstall() error {
+	defer dropOld()
 	me, err := os.Executable()
 	if err != nil {
 		return err
@@ -27,18 +29,38 @@ func cmdInstall() error {
 	} else if err := replaceExe(me, dst); err != nil {
 		return err
 	} else {
-		fmt.Printf("lombada %s em %s\n", version, dst)
+		fmt.Printf("buk %s em %s\n", version, dst)
 	}
 	added, err := addPath(filepath.Dir(dst))
 	if err != nil {
 		return fmt.Errorf("copiei, mas não consegui mexer no PATH: %w", err)
 	}
 	if added {
-		fmt.Println("agora fecha esse terminal, abre outro e digita: lombada")
+		fmt.Println("agora fecha esse terminal, abre outro e digita: buk")
 	} else {
-		fmt.Println("pronto, é só digitar: lombada")
+		fmt.Println("pronto, é só digitar: buk")
 	}
 	return nil
+}
+
+// dropOld tira o programa antigo, de quando isso aqui se chamava lombada. Confere que é ele mesmo antes.
+func dropOld() {
+	dst, err := installTo()
+	if err != nil {
+		return
+	}
+	old := oldInstall(dst)
+	d, err := os.ReadFile(old)
+	if err != nil || !bytes.Contains(d, []byte("(estante pessoal de terminal)")) {
+		return
+	}
+	if err := os.Remove(old); err != nil {
+		fmt.Println("não consegui tirar o lombada antigo (tá aberto?). fecha ele e roda o instala de novo")
+		return
+	}
+	os.Remove(old + ".velho")
+	forgetOld(filepath.Dir(old))
+	fmt.Println("tirei o lombada antigo. seus livros e ajustes continuam os mesmos")
 }
 
 // replaceExe troca o programa mesmo se o antigo estiver aberto: programa rodando não dá pra apagar, mas dá pra renomear.

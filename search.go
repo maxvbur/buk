@@ -16,9 +16,9 @@ import (
 	"time"
 )
 
-const version = "1.15"
+const version = "1.16"
 
-const userAgent = "lombada/" + version + " (estante pessoal de terminal)"
+const userAgent = "buk/" + version + " (estante pessoal de terminal)"
 
 var httpc = &http.Client{Timeout: 9 * time.Second}
 
@@ -61,7 +61,7 @@ func searchOL(q string) ([]Book, error) {
 			Cover  int      `json:"cover_i"`
 		} `json:"docs"`
 	}
-	u := envOr("LOMBADA_OL", "https://openlibrary.org") + "/search.json?limit=12&fields=title,subtitle,author_name,first_publish_year,number_of_pages_median,cover_i&q=" + url.QueryEscape(q)
+	u := envOr("BUK_OL", "https://openlibrary.org") + "/search.json?limit=12&fields=title,subtitle,author_name,first_publish_year,number_of_pages_median,cover_i&q=" + url.QueryEscape(q)
 	if err := getJSON(u, &r); err != nil {
 		return nil, err
 	}
@@ -75,7 +75,7 @@ func searchOL(q string) ([]Book, error) {
 			b.Author = d.Author[0]
 		}
 		if d.Cover > 0 {
-			b.Cover = envOr("LOMBADA_OLC", "https://covers.openlibrary.org") + "/b/id/" + strconv.Itoa(d.Cover) + "-L.jpg"
+			b.Cover = envOr("BUK_OLC", "https://covers.openlibrary.org") + "/b/id/" + strconv.Itoa(d.Cover) + "-L.jpg"
 		}
 		out = append(out, b)
 	}
@@ -104,7 +104,7 @@ func searchGB(q string) ([]Book, error) {
 			} `json:"volumeInfo"`
 		} `json:"items"`
 	}
-	u := envOr("LOMBADA_GB", "https://www.googleapis.com") + "/books/v1/volumes?maxResults=12&printType=books&country=BR&q=" + url.QueryEscape(q)
+	u := envOr("BUK_GB", "https://www.googleapis.com") + "/books/v1/volumes?maxResults=12&printType=books&country=BR&q=" + url.QueryEscape(q)
 	if googleKey != "" {
 		u += "&key=" + url.QueryEscape(googleKey)
 	}
@@ -213,7 +213,7 @@ func appleGet(path string) ([]Book, error) {
 			Genres []string `json:"genres"`
 		} `json:"results"`
 	}
-	if err := getJSON(envOr("LOMBADA_AP", "https://itunes.apple.com")+path, &r); err != nil {
+	if err := getJSON(envOr("BUK_AP", "https://itunes.apple.com")+path, &r); err != nil {
 		if m := err.Error(); m == "http 403" || m == "http 429" {
 			apple.Lock()
 			apple.until = time.Now().Add(time.Minute)
@@ -351,7 +351,7 @@ func openCover(isbn string) string {
 	if len(n) != 10 && len(n) != 13 {
 		return ""
 	}
-	u := envOr("LOMBADA_OLC", "https://covers.openlibrary.org") + "/b/isbn/" + n + "-L.jpg?default=false"
+	u := envOr("BUK_OLC", "https://covers.openlibrary.org") + "/b/isbn/" + n + "-L.jpg?default=false"
 	if _, err := fetchImage(u); err != nil {
 		return ""
 	}

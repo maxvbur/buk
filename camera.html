@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="pt-BR"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#ece4d4"><title>lombada · câmera</title>
+<meta name="theme-color" content="#ece4d4"><title>buk · câmera</title>
 <style>
 :root{--bg:#ece4d4;--sheet:#f8f3e8;--ink:#2a2521;--soft:#665c50;--line:#d2c7b3;--ac:#b9301c;--wood:#3a2417}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -38,7 +38,7 @@ li b{font-weight:600} li em{font-style:normal;color:var(--soft);font-size:14px}
 #say{position:fixed;left:18px;right:18px;top:14px;background:var(--ink);color:var(--bg);padding:14px 16px;border-left:4px solid var(--ac);z-index:9}
 </style></head><body>
 <div id="home">
-  <header><b>lombada</b><span id="count" aria-live="polite"></span></header>
+  <header><b>buk</b><span id="count" aria-live="polite"></span></header>
   <section id="next"><small id="lead">agora</small><h1 id="title"></h1><p id="author"></p>
     <button class="go" id="shoot">fotografar a lombada</button>
     <div class="two"><button class="alt" id="skip">pular</button><button class="alt" id="gallery">da galeria</button></div>
@@ -61,7 +61,7 @@ li b{font-weight:600} li em{font-style:normal;color:var(--soft);font-size:14px}
 const $=i=>document.getElementById(i);let fresh=true,books=[],cur=null,img=null,pix=null,quad=null,flip=false,drag=-1,view=null,skipped=new Set(),mode='one',row=false,strips=[],strip=null,gain=1,lit=true,timer;
 const say=t=>{$('say').textContent=t;$('say').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('say').hidden=true,3200)};
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-async function load(){try{const r=await fetch('livros');if(!r.ok)throw 0;books=await r.json();const n=fresh&&books.find(b=>b.now);fresh=false;pick(n?n.id:cur?cur.id:undefined);draw()}catch(e){say('perdi o computador. o lombada ainda tá aberto na tela da câmera?')}}
+async function load(){try{const r=await fetch('livros');if(!r.ok)throw 0;books=await r.json();const n=fresh&&books.find(b=>b.now);fresh=false;pick(n?n.id:cur?cur.id:undefined);draw()}catch(e){say('perdi o computador. o buk ainda tá aberto na tela da câmera?')}}
 function pick(id){cur=books.find(b=>b.id===id)||books.find(b=>!b.ok&&!skipped.has(b.id))||null;show()}
 function show(){const n=books.filter(b=>b.ok).length;$('count').textContent=n+' de '+books.length+' com foto';
   $('lead').textContent=cur?(cur.ok?'refazer':'agora'):'';$('title').textContent=cur?cur.t:(books.length?'acabou a fila':'a estante tá vazia');

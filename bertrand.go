@@ -13,7 +13,7 @@ import (
 
 var reLivro = regexp.MustCompile(`href=["'](?:https?://[^"'/]+)?(/livro/[a-z0-9-]+/\d+)`)
 
-func bertrandBase() string { return envOr("LOMBADA_BT", "https://www.bertrand.pt") }
+func bertrandBase() string { return envOr("BUK_BT", "https://www.bertrand.pt") }
 
 // searchBertrand cobre o que os catálogos não têm: edição portuguesa.
 // Abre a busca da loja e lê a página de até n resultados.

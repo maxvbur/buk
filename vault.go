@@ -690,7 +690,7 @@ func writeAtomic(p string, data []byte) error {
 	if st, err := os.Stat(p); err == nil {
 		mode = st.Mode().Perm()
 	}
-	f, err := os.CreateTemp(filepath.Dir(p), ".lombada-*.tmp")
+	f, err := os.CreateTemp(filepath.Dir(p), ".buk-*.tmp")
 	if err != nil {
 		return err
 	}
@@ -1137,7 +1137,7 @@ func (v *Vault) findAttachment(name string) string {
 
 // ---- estatística ----
 
-var fakeNow = os.Getenv("LOMBADA_HOJE")
+var fakeNow = os.Getenv("BUK_HOJE")
 
 func now() time.Time {
 	if t, err := time.ParseInLocation("2006-01-02", fakeNow, time.Local); err == nil {

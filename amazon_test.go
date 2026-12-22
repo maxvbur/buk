@@ -34,7 +34,7 @@ func TestAmazon(t *testing.T) {
 		}
 	}))
 	defer s.Close()
-	t.Setenv("LOMBADA_AM", s.URL)
+	t.Setenv("BUK_AM", s.URL)
 	if amazonCover("9788576573135") == "" || amazonCover("9789896664121") != "" {
 		t.Error("capa de 1x1 não vale")
 	}

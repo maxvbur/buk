@@ -11,7 +11,7 @@ import (
 
 func installTo() (string, error) {
 	h, err := os.UserHomeDir()
-	return filepath.Join(h, ".local", "bin", "lombada"), err
+	return filepath.Join(h, ".local", "bin", "buk"), err
 }
 
 func addPath(dir string) (bool, error) {
@@ -21,3 +21,7 @@ func addPath(dir string) (bool, error) {
 	}
 	return false, nil
 }
+
+func oldInstall(now string) string { return filepath.Join(filepath.Dir(now), "lombada") }
+
+func forgetOld(string) {}

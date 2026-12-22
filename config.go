@@ -22,25 +22,25 @@ type Config struct {
 }
 
 func confDir() string {
-	if d := os.Getenv("LOMBADA_CONFIG"); d != "" {
+	if d := os.Getenv("BUK_CONFIG"); d != "" {
 		return d
 	}
 	d, err := os.UserConfigDir()
 	if err != nil {
 		d = "."
 	}
-	return filepath.Join(d, "lombada")
+	return filepath.Join(d, "buk")
 }
 
 func cacheDir() string {
-	if d := os.Getenv("LOMBADA_CONFIG"); d != "" {
+	if d := os.Getenv("BUK_CONFIG"); d != "" {
 		return filepath.Join(d, "cache")
 	}
 	d, err := os.UserCacheDir()
 	if err != nil {
 		d = os.TempDir()
 	}
-	return filepath.Join(d, "lombada")
+	return filepath.Join(d, "buk")
 }
 
 func loadConfig() Config {

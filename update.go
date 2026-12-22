@@ -15,7 +15,7 @@ import (
 	"time"
 )
 
-const repo = "maxvbur/lombada"
+const repo = "maxvbur/buk"
 
 func newer(a, b string) bool { // a é mais nova que b? 1.10 > 1.9
 	x, y := strings.Split(strings.TrimPrefix(a, "v"), "."), strings.Split(strings.TrimPrefix(b, "v"), ".")
@@ -55,18 +55,18 @@ func cmdUpdate() error {
 	var rel struct {
 		Tag string `json:"tag_name"`
 	}
-	if err := getJSON(envOr("LOMBADA_GHA", "https://api.github.com")+"/repos/"+repo+"/releases/latest", &rel); err != nil {
+	if err := getJSON(envOr("BUK_GHA", "https://api.github.com")+"/repos/"+repo+"/releases/latest", &rel); err != nil {
 		return fmt.Errorf("não consegui ver a última versão em github.com/%s: %w", repo, err)
 	}
 	if !newer(rel.Tag, version) {
 		fmt.Printf("você já tá na mais nova (%s)\n", version)
 		return nil
 	}
-	name := "lombada-" + runtime.GOOS + "-" + runtime.GOARCH
+	name := "buk-" + runtime.GOOS + "-" + runtime.GOARCH
 	if runtime.GOOS == "windows" {
 		name += ".exe"
 	}
-	base := envOr("LOMBADA_GH", "https://github.com") + "/" + repo + "/releases/download/" + rel.Tag + "/"
+	base := envOr("BUK_GH", "https://github.com") + "/" + repo + "/releases/download/" + rel.Tag + "/"
 	sums, err := grab(base+"SHA256SUMS", 1<<20)
 	if err != nil {
 		return err
@@ -98,7 +98,7 @@ func cmdUpdate() error {
 	if err := replaceExe(tmp, to); err != nil {
 		return err
 	}
-	fmt.Printf("lombada %s instalada\n", strings.TrimPrefix(rel.Tag, "v"))
+	fmt.Printf("buk %s instalada\n", strings.TrimPrefix(rel.Tag, "v"))
 	_, err = addPath(filepath.Dir(to))
 	return err
 }

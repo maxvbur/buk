@@ -38,7 +38,7 @@ func TestDesfazFoto(t *testing.T) {
 
 func TestInstalaPorCima(t *testing.T) {
 	d := t.TempDir()
-	a, b := filepath.Join(d, "novo"), filepath.Join(d, "x", "lombada")
+	a, b := filepath.Join(d, "novo"), filepath.Join(d, "x", "buk")
 	for _, s := range []string{"v1", "v2"} {
 		os.WriteFile(a, []byte(s), 0o644)
 		if err := replaceExe(a, b); err != nil {

@@ -34,7 +34,7 @@ func TestNational(t *testing.T) {
 	}))
 	defer s.Close()
 	for _, k := range []string{"OL", "OLC", "GB", "AP", "BT", "BN", "BR", "DNB"} {
-		t.Setenv("LOMBADA_"+k, s.URL)
+		t.Setenv("BUK_"+k, s.URL)
 	}
 	l, err := searchBooks("978-85-325-3078-3")
 	if err != nil || len(l) != 1 || l[0].Title != "Harry Potter e a pedra filosofal" || l[0].Author != "J. K. Rowling" || l[0].Pages != 302 || l[0].Cover == "" {

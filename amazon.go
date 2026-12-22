@@ -13,7 +13,7 @@ import (
 
 // A Amazon guarda a capa de cada edição num endereço com o ISBN-10. É só a imagem, sem abrir a loja.
 func amazonImage(code string) string {
-	return envOr("LOMBADA_AM", "https://m.media-amazon.com") + "/images/P/" + code + ".01._SCLZZZZZZZ_.jpg"
+	return envOr("BUK_AM", "https://m.media-amazon.com") + "/images/P/" + code + ".01._SCLZZZZZZZ_.jpg"
 }
 
 // isbn10 converte; livro 979 não tem ISBN-10.

@@ -74,7 +74,7 @@ func TestTypos(t *testing.T) {
 	}))
 	defer s.Close()
 	for _, k := range []string{"OL", "OLC", "GB", "AP", "BT", "WK"} {
-		t.Setenv("LOMBADA_"+k, s.URL)
+		t.Setenv("BUK_"+k, s.URL)
 	}
 	for q, want := range map[string]string{
 		"dom casmuro machdo":              "Dom Casmurro",

@@ -18,7 +18,7 @@ func searchBR(isbn string) (Book, error) {
 		Pages    int      `json:"page_count"`
 		Cover    string   `json:"cover_url"`
 	}
-	if err := getJSON(envOr("LOMBADA_BR", "https://brasilapi.com.br")+"/api/isbn/v1/"+isbn, &r); err != nil {
+	if err := getJSON(envOr("BUK_BR", "https://brasilapi.com.br")+"/api/isbn/v1/"+isbn, &r); err != nil {
 		return Book{}, err
 	}
 	b := Book{Title: r.Title, Year: r.Year, Pages: r.Pages, Cover: r.Cover, ISBN: isbn}
@@ -36,7 +36,7 @@ func searchBR(isbn string) (Book, error) {
 
 // Biblioteca Nacional da Alemanha (SRU, dados abertos).
 func searchDNB(isbn string) (Book, error) {
-	u := envOr("LOMBADA_DNB", "https://services.dnb.de") + "/sru/dnb?version=1.1&operation=searchRetrieve&recordSchema=oai_dc&maximumRecords=1&query=" + url.QueryEscape("isbn="+isbn)
+	u := envOr("BUK_DNB", "https://services.dnb.de") + "/sru/dnb?version=1.1&operation=searchRetrieve&recordSchema=oai_dc&maximumRecords=1&query=" + url.QueryEscape("isbn="+isbn)
 	req, err := http.NewRequest("GET", u, nil)
 	if err != nil {
 		return Book{}, err

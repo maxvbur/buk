@@ -24,13 +24,13 @@ jobs:
           CGO_ENABLED: "0"
         run: |
           mkdir dist
-          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/lombada-windows-amd64.exe .
-          GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/lombada-linux-amd64 .
-          cd dist && sha256sum lombada-* > SHA256SUMS
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/buk-windows-amd64.exe .
+          GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/buk-linux-amd64 .
+          cd dist && sha256sum buk-* > SHA256SUMS
       - name: publica
         if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "lombada ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "buk ${GITHUB_REF_NAME#v}" --generate-notes
           gh release upload "$GITHUB_REF_NAME" dist/* --clobber

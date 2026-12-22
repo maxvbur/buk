@@ -266,10 +266,10 @@ func newestCSV() string {
 	return l[0].p
 }
 
-// importCmd é o `lombada importa`.
+// importCmd é o `buk importa`.
 func importCmd(cfg Config, args []string) error {
 	if cfg.Vault == "" {
-		return errors.New("abre o lombada uma vez sem argumento pra escolher a vault")
+		return errors.New("abre o buk uma vez sem argumento pra escolher a vault")
 	}
 	yes, path := false, ""
 	for _, a := range args {
@@ -281,7 +281,7 @@ func importCmd(cfg Config, args []string) error {
 	}
 	if path == "" {
 		if path = newestCSV(); path == "" {
-			return errors.New("não achei CSV do Goodreads nem do Libib em Downloads. passa o caminho: lombada importa arquivo.csv")
+			return errors.New("não achei CSV do Goodreads nem do Libib em Downloads. passa o caminho: buk importa arquivo.csv")
 		}
 	}
 	v := NewVault(cfg.Vault, cfg.Pasta)
@@ -322,7 +322,7 @@ func importCmd(cfg Config, args []string) error {
 	if err != nil {
 		return fmt.Errorf("parei no %dº livro: %w", n+1, err)
 	}
-	fmt.Printf("pronto, %s. abre o lombada que as capas vão chegando\n", plural(n, "nota criada", "notas criadas"))
+	fmt.Printf("pronto, %s. abre o buk que as capas vão chegando\n", plural(n, "nota criada", "notas criadas"))
 	return nil
 }
 
