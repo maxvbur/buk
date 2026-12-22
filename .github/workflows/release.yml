@@ -1,7 +1,8 @@
-# git tag v1.16 && git push --tags  →  testa, compila e publica sozinho
+# Todo push testa e compila. Publicou um release (ou mandou uma tag v1.16), os programas entram nele sozinhos.
 name: release
 on:
   push:
+    branches: [main]
     tags: ["v*"]
 permissions:
   contents: write
@@ -15,6 +16,7 @@ jobs:
           go-version-file: go.mod
           cache: false
       - name: confere se a tag bate com a versão do código
+        if: startsWith(github.ref, 'refs/tags/')
         run: grep -q "const version = \"${GITHUB_REF_NAME#v}\"" search.go
       - run: go vet . && go test .
       - name: compila
@@ -26,6 +28,9 @@ jobs:
           GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/lombada-linux-amd64 .
           cd dist && sha256sum lombada-* > SHA256SUMS
       - name: publica
+        if: startsWith(github.ref, 'refs/tags/')
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" dist/* --title "lombada ${GITHUB_REF_NAME#v}" --generate-notes
+        run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "lombada ${GITHUB_REF_NAME#v}" --generate-notes
+          gh release upload "$GITHUB_REF_NAME" dist/* --clobber
