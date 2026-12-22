@@ -1,0 +1,51 @@
+# github.com/rivo/uniseg v0.4.7 => /root/deps/uniseg
+## explicit; go 1.23
+github.com/rivo/uniseg
+# github.com/skip2/go-qrcode v0.0.0 => /root/deps/go-qrcode
+## explicit; go 1.13
+github.com/skip2/go-qrcode
+github.com/skip2/go-qrcode/bitset
+github.com/skip2/go-qrcode/reedsolomon
+# golang.org/x/image v0.1.0 => /root/deps/image
+## explicit; go 1.26.0
+golang.org/x/image/draw
+golang.org/x/image/font
+golang.org/x/image/font/gofont/gobold
+golang.org/x/image/font/opentype
+golang.org/x/image/font/sfnt
+golang.org/x/image/math/f64
+golang.org/x/image/math/fixed
+golang.org/x/image/riff
+golang.org/x/image/vector
+golang.org/x/image/vp8
+golang.org/x/image/vp8l
+golang.org/x/image/webp
+# golang.org/x/sys v0.51.0 => /root/deps/sys
+## explicit; go 1.26.0
+golang.org/x/sys/cpu
+golang.org/x/sys/plan9
+golang.org/x/sys/unix
+golang.org/x/sys/windows
+golang.org/x/sys/windows/registry
+# golang.org/x/term v0.1.0 => /root/deps/term
+## explicit; go 1.26.0
+golang.org/x/term
+# golang.org/x/text v0.45.0 => /root/deps/text
+## explicit; go 1.26.0
+golang.org/x/text/encoding
+golang.org/x/text/encoding/charmap
+golang.org/x/text/encoding/internal
+golang.org/x/text/encoding/internal/identifier
+golang.org/x/text/runes
+golang.org/x/text/transform
+golang.org/x/text/unicode/norm
+# gopkg.in/yaml.v3 v3.0.1 => /root/deps/yaml
+## explicit
+gopkg.in/yaml.v3
+# github.com/rivo/uniseg => /root/deps/uniseg
+# golang.org/x/image => /root/deps/image
+# golang.org/x/sys => /root/deps/sys
+# golang.org/x/term => /root/deps/term
+# golang.org/x/text => /root/deps/text
+# gopkg.in/yaml.v3 => /root/deps/yaml
+# github.com/skip2/go-qrcode => /root/deps/go-qrcode

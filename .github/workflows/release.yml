@@ -1,0 +1,31 @@
+# git tag v1.16 && git push --tags  →  testa, compila e publica sozinho
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: false
+      - name: confere se a tag bate com a versão do código
+        run: grep -q "const version = \"${GITHUB_REF_NAME#v}\"" search.go
+      - run: go vet . && go test .
+      - name: compila
+        env:
+          CGO_ENABLED: "0"
+        run: |
+          mkdir dist
+          GOOS=windows GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/lombada-windows-amd64.exe .
+          GOOS=linux GOARCH=amd64 go build -trimpath -ldflags="-s -w" -o dist/lombada-linux-amd64 .
+          cd dist && sha256sum lombada-* > SHA256SUMS
+      - name: publica
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" dist/* --title "lombada ${GITHUB_REF_NAME#v}" --generate-notes
